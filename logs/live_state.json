@@ -1,0 +1,14 @@
+{
+  "monitoring": false,
+  "bridge_alive": false,
+  "last_updated": "2026-02-28T19:39:25.466834",
+  "zones": {},
+  "recent_alerts": [],
+  "total_people": 0,
+  "active_violations": 0,
+  "session_stats": {
+    "total_frames": 717,
+    "total_violations": 782,
+    "uptime_seconds": 82
+  }
+}

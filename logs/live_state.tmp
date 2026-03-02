@@ -1,0 +1,113 @@
+{
+  "monitoring": true,
+  "total_people": 0,
+  "active_violations": 0,
+  "zones": {
+    "Main Zone": {
+      "occupancy": 0,
+      "helmet_compliance": 100.0,
+      "vest_compliance": 100.0,
+      "mask_compliance": 100.0,
+      "overall_compliance": 100.0,
+      "recent_violations": []
+    }
+  },
+  "recent_alerts": [
+    {
+      "timestamp": "2026-02-25T16:32:11.422292",
+      "zone": "Assembly Line A",
+      "violations": [
+        "NO-Hardhat"
+      ],
+      "severity": "Warning",
+      "snapshot": "snapshots\\violation_20260225_163211.jpg"
+    },
+    {
+      "timestamp": "2026-02-25T16:32:08.482693",
+      "zone": "Warehouse",
+      "violations": [
+        "NO-Safety Vest"
+      ],
+      "severity": "Warning",
+      "snapshot": "snapshots\\violation_20260225_163208.jpg"
+    },
+    {
+      "timestamp": "2026-02-25T16:31:41.404734",
+      "zone": "Assembly Line A",
+      "violations": [
+        "NO-Hardhat"
+      ],
+      "severity": "Warning",
+      "snapshot": "snapshots\\violation_20260225_163141.jpg"
+    },
+    {
+      "timestamp": "2026-02-25T16:31:38.460187",
+      "zone": "Assembly Line A",
+      "violations": [
+        "NO-Safety Vest"
+      ],
+      "severity": "Warning",
+      "snapshot": "snapshots\\violation_20260225_163138.jpg"
+    },
+    {
+      "timestamp": "2026-02-25T16:31:08.536998",
+      "zone": "Assembly Line A",
+      "violations": [
+        "NO-Hardhat"
+      ],
+      "severity": "Warning",
+      "snapshot": "snapshots\\violation_20260225_163108.jpg"
+    },
+    {
+      "timestamp": "2026-02-25T16:31:08.457846",
+      "zone": "Warehouse",
+      "violations": [
+        "NO-Safety Vest"
+      ],
+      "severity": "Warning",
+      "snapshot": "snapshots\\violation_20260225_163108.jpg"
+    },
+    {
+      "timestamp": "2026-02-25T16:28:45.313104",
+      "zone": "Main Zone",
+      "violations": [
+        "NO-Hardhat"
+      ],
+      "snapshot": "snapshots\\violation_20260225_162845.jpg",
+      "severity": "Warning"
+    },
+    {
+      "timestamp": "2026-02-25T16:28:44.828909",
+      "zone": "Main Zone",
+      "violations": [
+        "NO-Safety Vest"
+      ],
+      "snapshot": "snapshots\\violation_20260225_162844.jpg",
+      "severity": "Warning"
+    },
+    {
+      "timestamp": "2026-02-25T16:28:15.258774",
+      "zone": "Main Zone",
+      "violations": [
+        "NO-Hardhat"
+      ],
+      "snapshot": "snapshots\\violation_20260225_162815.jpg",
+      "severity": "Warning"
+    },
+    {
+      "timestamp": "2026-02-25T16:28:14.780012",
+      "zone": "Main Zone",
+      "violations": [
+        "NO-Safety Vest"
+      ],
+      "snapshot": "snapshots\\violation_20260225_162814.jpg",
+      "severity": "Warning"
+    }
+  ],
+  "session_stats": {
+    "total_frames": 140,
+    "total_violations": 0,
+    "uptime_seconds": 7
+  },
+  "last_updated": "2026-02-27T00:39:55.019543"
+}

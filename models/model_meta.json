@@ -1,0 +1,18 @@
+{
+  "model_path": "C:\\Users\\Pallavi\\SafteyEye\\models\\safetyeye_best.pt",
+  "source_run": "runs\\train\\safetyeye_20260225_161807",
+  "class_names": [
+    "Hardhat",
+    "Mask",
+    "NO-Hardhat",
+    "NO-Mask",
+    "NO-Safety Vest",
+    "Person",
+    "Safety Cone",
+    "Safety Vest",
+    "machinery",
+    "vehicle"
+  ],
+  "imgsz": 416,
+  "trained_at": "2026-02-25T16:24:56.295646"
+}
