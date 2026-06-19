@@ -1,0 +1,244 @@
+📌 Overview
+
+SafetyEye uses a custom-trained YOLOv8 model to analyze live webcam feeds or uploaded images/videos from construction sites. It detects safety violations — missing helmets, vests, and masks — and displays everything on a professional real-time dashboard built with Streamlit.
+
+
+Built as a 4-milestone project covering data preparation, model training, real-time detection, and dashboard deployment.
+
+
+
+
+✨ Features
+
+FeatureDescription🎯 PPE DetectionDetects helmets, vests, masks and flags missing equipment instantly📷 Live Webcam MonitoringReal-time detection from webcam with start/stop control📤 Upload & DetectUpload any image or video for instant AI analysis📊 Live DashboardReal-time compliance stats, charts, and zone monitoring⚠️ Violation AlertsAlerts logged with timestamps, zones, and frame snapshots👥 People TrackingOccupancy counts, entry/exit flow, and dwell time analysis🗺️ Multi-Zone SupportMonitor multiple workplace zones simultaneously
+
+
+🎬 How It Works
+
+Webcam / Uploaded Video
+        ↓
+  YOLOv8 Model (PPE Detection)
+        ↓
+  Integration Bridge → logs/live_state.json
+        ↓
+  Streamlit Dashboard (Real-time display)
+
+Dashboard Tabs
+
+
+📷 Live Monitor — Camera feeds per zone with compliance progress bars
+📈 Analytics — 24h trends, heatmaps, and compliance charts
+⚠️ Alerts — Violation feed with severity levels and full history log
+👥 People Tracking — Entry/exit flow, peak hours, zone distribution
+📤 Upload & Detect — Drag-and-drop image/video detection
+
+
+
+🚀 Installation
+
+Prerequisites
+
+
+Python 3.10 or 3.11
+Webcam (for live monitoring)
+Kaggle account (for dataset download)
+
+
+1. Clone the repository
+
+bashgit clone https://github.com/YOUR_USERNAME/SafetyEye.git
+cd SafetyEye
+
+2. Install dependencies
+
+bashpip install -r requirements.txt
+
+3. Set up Kaggle API
+
+
+Go to https://www.kaggle.com/settings
+Click Create New Token → downloads kaggle.json
+Place it here:
+
+Windows: C:\Users\YourName\.kaggle\kaggle.json
+Mac/Linux: ~/.kaggle/kaggle.json
+
+
+
+
+
+
+📋 Usage
+
+Run the milestones in order:
+
+Milestone 1 — Data Preparation
+
+bashpython milestone1_data_prep.py
+
+Downloads and processes the Construction Site Safety dataset.
+
+Creates data/processed/ with train/val/test splits and data.yaml.
+
+
+Milestone 2 — Model Training
+
+bash# Quick sanity check (2 epochs, ~5 min)
+python milestone2_train.py --quick-test
+
+# Full training (50 epochs, 4–10h on CPU)
+python milestone2_train.py
+
+# Resume after interruption
+python milestone2_train.py --resume
+
+
+⚠️ CPU Note: Full training takes several hours. Use Google Colab with GPU for faster results.
+
+
+
+Trained model is saved to models/safetyeye_best.pt
+
+
+Milestone 3 — Real-Time Detection
+
+bash# Webcam (default)
+python milestone3_detection.py
+
+# Video file
+python milestone3_detection.py --source path/to/video.mp4
+
+# With email alerts
+python milestone3_detection.py --email you@example.com
+
+# Headless (no display window)
+python milestone3_detection.py --no-display
+
+Controls: Press Q to quit · Press S to save a snapshot
+
+
+Milestone 4 — Live Dashboard
+
+Open two terminals:
+
+bash# Terminal 1 — Start the detection bridge
+python integration_bridge.py
+
+# Terminal 2 — Launch the dashboard
+streamlit run app.py
+
+Open http://localhost:8501 in your browser.
+
+Click ▶ START LIVE MONITORING to activate the webcam.
+
+
+📁 Project Structure
+
+SafetyEye/
+│
+├── app.py                      # Streamlit dashboard (Milestone 4)
+├── milestone1_data_prep.py     # Dataset download & preprocessing
+├── milestone2_train.py         # YOLOv8 model training
+├── milestone3_detection.py     # Real-time detection + alerts
+├── integration_bridge.py       # Connects detection to dashboard
+├── requirements.txt
+│
+├── data/
+│   ├── raw/                    # Downloaded Kaggle dataset
+│   └── processed/              # train / val / test + data.yaml
+│
+├── models/
+│   ├── safetyeye_best.pt       # Trained YOLOv8 model
+│   └── model_meta.json         # Model metadata
+│
+├── logs/
+│   ├── control.json            # Dashboard → bridge control signal
+│   ├── live_state.json         # Bridge → dashboard live metrics
+│   └── violation_log.json      # Full violation history
+│
+└── snapshots/                  # Auto-saved violation frame images
+
+
+📦 Dataset
+
+Construction Site Safety Image Dataset — Roboflow
+
+🔗 Kaggle — snehilsanyal
+
+SplitSizeTrain~70%Validation~20%Test~10%
+
+PPE Classes Detected
+
+IDClassType0Hardhat✅ Safe1Mask✅ Safe2NO-Hardhat⚠️ Violation3NO-Mask⚠️ Violation4NO-Safety Vest⚠️ Violation5Person👤 Tracked6Safety Cone🟠 Object7Safety Vest✅ Safe8machinery🟣 Object9vehicle🟣 Object
+
+
+🏗️ Architecture
+
+┌─────────────────────────────────────────────────────────┐
+│                     SafetyEye System                     │
+├──────────────┬────────────────────┬─────────────────────┤
+│  Data Layer  │    Model Layer     │  Application Layer  │
+│              │                    │                     │
+│  Kaggle CSV  │  YOLOv8n (nano)    │  Streamlit UI       │
+│  YOLO format │  Ultralytics       │  Plotly Charts      │
+│  70/20/10    │  CPU inference     │  OpenCV feeds       │
+│  train split │  conf threshold    │  JSON state sync    │
+└──────────────┴────────────────────┴─────────────────────┘
+
+Bridge Communication Flow
+
+1. Dashboard writes  →  logs/control.json  →  { "monitoring": true }
+2. Bridge detects    →  Opens webcam
+3. YOLOv8 runs       →  Detects PPE per frame
+4. Bridge writes     →  logs/live_state.json  →  metrics + zone data
+5. Dashboard reads   →  Displays live stats
+6. Violation found   →  Saved to violation_log.json + snapshot image
+
+
+⚙️ Key Configuration
+
+ParameterDefaultFileDescriptionCONF_THRESHOLD0.45milestone3 / bridgeMin detection confidenceINFERENCE_IMGSZ416milestone3 / bridgeInference image sizeALERT_COOLDOWN30sbridgeSeconds between repeat alertsepochs50milestone2Training epochsbatch8milestone2Batch size (CPU)helmet_threshold90%app.pyCompliance target
+
+
+🛠️ Tech Stack
+
+LayerTechnologyObject DetectionYOLOv8n (Ultralytics)Deep LearningPyTorchComputer VisionOpenCVDashboardStreamlitChartsPlotlyData ProcessingPandas, NumPyDatasetRoboflow / Kaggle
+
+
+📈 Model Performance
+
+
+After running python milestone2_train.py, check your results at:
+
+runs/train/safetyeye_*/test_metrics.json
+
+
+
+MetricDescriptionmAP@0.5Mean Average Precision at IoU 0.5mAP@0.5:0.95Stricter mAP across IoU thresholdsPrecisionCorrect detections / Total detectionsRecallCorrect detections / Total ground truths
+
+
+🤝 Contributing
+
+Pull requests are welcome! For major changes please open an issue first to discuss what you'd like to change.
+
+
+Fork the repository
+Create your branch: git checkout -b feature/my-feature
+Commit changes: git commit -m 'Add my feature'
+Push: git push origin feature/my-feature
+Open a Pull Request
+
+
+
+📄 License
+
+This project is licensed under the MIT License — see the LICENSE file for details.
+
+
+🙏 Acknowledgements
+
+
+Ultralytics YOLOv8 — detection framework
+Roboflow — Construction Site Safety dataset
+Streamlit — dashboard framework
+Kaggle — dataset hosting
